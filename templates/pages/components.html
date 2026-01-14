@@ -1,0 +1,82 @@
+{% extends 'base/base.html' %}
+
+{% block title %}UI Components - Django App{% endblock %}
+
+{% block content %}
+<div class="components-container">
+    <div class="container">
+        <h1 class="page-title">{{ page_title }}</h1>
+        <p class="page-subtitle">A showcase of reusable UI components built with modern design principles</p>
+
+        <!-- Buttons Section -->
+        <section class="component-section">
+            <h2 class="component-section-title">Buttons</h2>
+            <div class="component-preview">
+                <button class="btn btn-primary">Primary Button</button>
+                <button class="btn btn-secondary">Secondary Button</button>
+                <button class="btn btn-success">Success Button</button>
+                <button class="btn btn-danger">Danger Button</button>
+                <button class="btn btn-large">Large Button</button>
+            </div>
+        </section>
+
+        <!-- Cards Section -->
+        <section class="component-section">
+            <h2 class="component-section-title">Cards</h2>
+            <div class="cards-grid">
+                {% for color in colors %}
+                <div class="card" style="border-left: 4px solid {{ color }}">
+                    <h3 class="card-title">Card {{ forloop.counter }}</h3>
+                    <p class="card-content">This is a modern card component with clean design and good spacing.</p>
+                    <a href="#" class="card-link">Learn more →</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Forms Section -->
+        <section class="component-section">
+            <h2 class="component-section-title">Forms</h2>
+            <form class="form-group" onsubmit="event.preventDefault(); showFormMessage();">
+                <div class="form-field">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Enter your name" required>
+                </div>
+                <div class="form-field">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-field">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" class="form-input" rows="4" placeholder="Your message here..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </section>
+
+        <!-- Alert Section -->
+        <section class="component-section">
+            <h2 class="component-section-title">Alerts</h2>
+            <div class="alert alert-success">
+                <strong>Success!</strong> This is a success alert message.
+            </div>
+            <div class="alert alert-info">
+                <strong>Info:</strong> This is an informational alert message.
+            </div>
+            <div class="alert alert-warning">
+                <strong>Warning:</strong> This is a warning alert message.
+            </div>
+            <div class="alert alert-danger">
+                <strong>Error:</strong> This is an error alert message.
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<script>
+function showFormMessage() {
+    alert('Form submitted! In a real app, this would process your data.');
+}
+</script>
+{% endblock %}
